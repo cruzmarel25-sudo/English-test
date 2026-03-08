@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Exam</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F5F0E8;
+    --ink: #1A1208;
+    --gold: #C8882A;
+    --gold-light: #F0C97A;
+    --cream: #FBF7EF;
+    --red: #C0392B;
+    --green: #27AE60;
+    --card: #FFFFFF;
+    --border: #D9C9A3;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 0 0 80px;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--ink);
+    color: var(--gold-light);
+    padding: 40px 32px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: rgba(200,136,42,0.12);
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 20%;
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    background: rgba(200,136,42,0.08);
+  }
+  .header-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+  .header-sub {
+    font-size: 14px;
+    color: rgba(240,201,122,0.6);
+    font-weight: 300;
+  }
+  .header-meta {
+    margin-top: 24px;
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .meta-item {
+    background: rgba(200,136,42,0.15);
+    border: 1px solid rgba(200,136,42,0.3);
+    border-radius: 6px;
+    padding: 6px 14px;
+    font-size: 13px;
+    color: var(--gold-light);
+  }
+
+  /* PROGRESS BAR */
+  .progress-wrap {
+    background: var(--ink);
+    padding: 12px 32px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .progress-bar-bg {
+    flex: 1;
+    height: 4px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--gold);
+    border-radius: 2px;
+    width: 0%;
+    transition: width 0.4s ease;
+  }
+  .progress-label {
+    font-size: 12px;
+    color: var(--gold-light);
+    white-space: nowrap;
+  }
+
+  /* SECTIONS */
+  .container { max-width: 760px; margin: 0 auto; padding: 32px 20px; }
+
+  .section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 12px rgba(26,18,8,0.06);
+  }
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 22px;
+    padding-bottom: 18px;
+    border-bottom: 2px solid var(--bg);
+  }
+  .section-num {
+    background: var(--ink);
+    color: var(--gold-light);
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 900;
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .section-info h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--ink);
+    margin-bottom: 3px;
+  }
+  .section-info p {
+    font-size: 13px;
+    color: #7A6A50;
+    font-weight: 300;
+  }
+  .points-badge {
+    margin-left: auto;
+    background: var(--gold-light);
+    color: var(--ink);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* QUESTIONS */
+  .question { margin-bottom: 20px; }
+  .question-text {
+    font-size: 15px;
+    font-weight: 500;
+    margin-bottom: 10px;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .q-num {
+    display: inline-block;
+    background: var(--bg);
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-right: 6px;
+  }
+
+  /* Fill in the blank */
+  .blank-input {
+    border: none;
+    border-bottom: 2px solid var(--border);
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--ink);
+    padding: 2px 6px;
+    min-width: 120px;
+    outline: none;
+    transition: border-color 0.2s;
+    display: inline;
+  }
+  .blank-input:focus { border-bottom-color: var(--gold); }
+  .blank-input.correct { border-bottom-color: var(--green); color: var(--green); }
+  .blank-input.wrong { border-bottom-color: var(--red); color: var(--red); }
+
+  /* Multiple choice */
+  .mc-options { display: flex; flex-direction: column; gap: 8px; }
+  .mc-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-size: 14px;
+  }
+  .mc-option:hover { border-color: var(--gold); background: #FBF7EF; }
+  .mc-option input[type="radio"] { accent-color: var(--gold); width: 16px; height: 16px; }
+  .mc-option.correct { border-color: var(--green); background: #EAF7EF; color: var(--green); }
+  .mc-option.wrong { border-color: var(--red); background: #FDEDEC; color: var(--red); }
+
+  /* Textarea */
+  .answer-textarea {
+    width: 100%;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--ink);
+    padding: 10px 14px;
+    resize: vertical;
+    min-height: 80px;
+    outline: none;
+    background: var(--cream);
+    transition: border-color 0.2s;
+  }
+  .answer-textarea:focus { border-color: var(--gold); }
+
+  /* Feedback */
+  .feedback {
+    font-size: 12px;
+    margin-top: 6px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.correct { background: #EAF7EF; color: #1E7E48; }
+  .feedback.wrong { background: #FDEDEC; color: var(--red); }
+
+  /* SUBMIT BUTTON */
+  .submit-wrap { text-align: center; margin-top: 8px; }
+  .btn-check {
+    background: var(--ink);
+    color: var(--gold-light);
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 14px 40px;
+    border-radius: 12px;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: all 0.2s;
+  }
+  .btn-check:hover { background: #2E2410; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(26,18,8,0.2); }
+
+  /* SCORE PANEL */
+  #score-panel {
+    display: none;
+    background: var(--ink);
+    color: var(--gold-light);
+    border-radius: 20px;
+    padding: 40px 32px;
+    text-align: center;
+    margin-top: 32px;
+  }
+  #score-panel.show { display: block; }
+  .score-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; margin-bottom: 6px; opacity: 0.7; }
+  .score-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    margin: 12px 0;
+  }
+  .score-msg { font-size: 15px; font-weight: 300; opacity: 0.8; margin-bottom: 24px; }
+  .btn-retry {
+    background: var(--gold);
+    color: var(--ink);
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 12px 32px;
+    border-radius: 10px;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+  }
+  .btn-retry:hover { background: var(--gold-light); }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 10px 0 20px;
+  }
+
+  @media (max-width: 480px) {
+    .section { padding: 20px 16px; }
+    .header-meta { gap: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-label">English Course · Assessment</div>
+  <h1>English Exam</h1>
+  <div class="header-sub">Simple Present & Past · Time Adverbs · Routines · Connectors</div>
+  <div class="header-meta">
+    <span class="meta-item">📋 6 Sections</span>
+    <span class="meta-item">⏱ ~30 minutes</span>
+    <span class="meta-item">⭐ 50 points</span>
+  </div>
+</header>
+
+<div class="progress-wrap">
+  <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
+  <div class="progress-label" id="progressLabel">0 / 25 answered</div>
+</div>
+
+<div class="container">
+
+  <!-- SECTION 1: Simple Present -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <div class="section-info">
+        <h2>Simple Present</h2>
+        <p>Fill in the blank with the correct form of the verb</p>
+      </div>
+      <div class="points-badge">10 PTS</div>
+    </div>
+
+    <div class="question">
+      <div class="question-text"><span class="q-num">1</span> She <input class="blank-input" data-answer="works" placeholder="(work)"> at a hospital every day.</div>
+      <div class="feedback"></div>
+    </div>
+    <div class="question">
+      <div class="question-text"><span class="q-num">2</span> They <input class="blank-input" data-answer="don't eat" placeholder="(not eat)"> meat. They are vegetarians.</div>
+      <div class="feedback"></div>
+    </div>
+    <div class="question">
+      <div class="question-text"><span class="q-num">3</span> <input class="blank-input" data-answer="Does" placeholder="(do)"> your brother play soccer on weekends?</div>
+      <div class="feedback"></div>
+    </div>
+    <div class="question">
+      <div class="question-text"><span class="q-num">4</span> My dad <input class="blank-input" data-answer="watches" placeholder="(watch)"> the news every night.</div>
+      <div class="feedback"></div>
+    </div>
+    <div class="question">
+      <div class="question-text"><span class="q-num">5</span> We <input class="blank-input" data-answer="study" placeholder="(study)"> English three times a week.</div>
+      <div class="feedback"></div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: Simple Past -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">2</div>
+      <div class="section-info">
+        <h2>Simple Past</h2>
+        <p>Complete the sentences using the past tense</p>
+      </div>
+      <div class="points-badge">10 PTS</div>
+    </div>
+
+    <div class="question">
+      <div class="question-text"><span class="q-num">6</span> Last night, I <input class="blank-input" data-answer="watched" placeholder="(watch)"> a great movie.</div>
+      <div class="feedback"></div>
+    </div>
+    <div class="question">
+      <div class="question-text"><span class="q-num">7</span> She <input class="blank-input" data-answer="didn't go" placeholder="(not go)"> to school yesterday because she was sick.</div>
+      <div class="feedback"></div>
+    </div>
+    <div class="question">
+      <div class="question-text"><span class="q-num">8</span> <input class="blank-input" data-answer="Did" placeholder="(do)"> you visit your grandparents last weekend?</div>
+      <div class="feedback"></div>
+    </div>
+    <div class="question">
+      <div class="question-text"><span class="q-num">9</span> They <input class="blank-input" data-answer="traveled" placeholder="(travel)"> to Mexico two years ago.</div>
+      <div class="feedback"></div>
+    </div>
+    <div class="question">
+      <div class="question-text"><span class="q-num">10</span> He <input class="blank-input" data-answer="woke up" placeholder="(wake up)"> early this morning.</div>
+      <div class="feedback"></div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: Time Adverbs -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">3</div>
+      <div class="section-info">
+        <h2>Time Adverbs</h2>
+        <p>Choose the correct time expression</p>
+      </div>
+      <div class="points-badge">10 PTS</div>
+    </div>
+
+    <div class="question">
+      <div class="question-text"><span class="q-num">11</span> I _______ brush my teeth before going to bed.</div>
+      <div class="mc-options">
+        <label class="mc-option"><input type="radio" name="q11" value="never"> Never</label>
+        <label class="mc-option"><input type="radio" name="q11" value="always" data-correct="true"> Always</label>
+        <label class="mc-option"><input type="radio" name="q11" value="yesterday"> Yesterday</label>
+        <label class="mc-option"><input type="radio" name="q11" value="ago"> Ago</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="question">
+      <div class="question-text"><span class="q-num">12</span> She called me three days _______.</div>
+      <div class="mc-options">
+        <label class="mc-option"><input type="radio" name="q12" value="before"> Before</label>
+        <label class="mc-option"><input type="radio" name="q12" value="since"> Since</label>
+        <label class="mc-option"><input type="radio" name="q12" value="ago" data-correct="true"> Ago</label>
+        <label class="mc-option"><input type="radio" name="q12" value="yet"> Yet</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="question">
+      <div class="question-text"><span class="q-num">13</span> He _______ goes to the gym — maybe once a month.</div>
+      <div class="mc-options">
+        <label class="mc-option"><input type="radio" name="q13" value="always"> Always</label>
+        <label class="mc-option"><input type="radio" name="q13" value="rarely" data-correct="true"> Rarely</label>
+        <label class="mc-option"><input type="radio" name="q13" value="last week"> Last week</label>
+        <label class="mc-option"><input type="radio" name="q13" value="every day"> Every day</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="question">
+      <div class="question-text"><span class="q-num">14</span> We _______ have pizza on Fridays. It's a tradition!</div>
+      <div class="mc-options">
+        <label class="mc-option"><input type="radio" name="q14" value="never"> Never</label>
+        <label class="mc-option"><input type="radio" name="q14" value="ago"> Ago</label>
+        <label class="mc-option"><input type="radio" name="q14" value="usually" data-correct="true"> Usually</label>
+        <label class="mc-option"><input type="radio" name="q14" value="yesterday"> Yesterday</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="question">
+      <div class="question-text"><span class="q-num">15</span> I woke up late _______ morning.</div>
+      <div class="mc-options">
+        <label class="mc-option"><input type="radio" name="q15" value="last" data-correct="true"> Last</label>
+        <label class="mc-option"><input type="radio" name="q15" value="ever"> Ever</label>
+        <label class="mc-option"><input type="radio" name="q15" value="since"> Since</label>
+        <label class="mc-option"><input type="radio" name="q15" value="rarely"> Rarely</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: Connectors -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">4</div>
+      <div class="section-info">
+        <h2>Connectors</h2>
+        <p>Choose the best connector to join the sentences</p>
+      </div>
+      <div class="points-badge">8 PTS</div>
+    </div>
+
+    <div class="question">
+      <div class="question-text"><span class="q-num">16</span> I was tired, _______ I went to bed early.</div>
+      <div class="mc-options">
+        <label class="mc-option"><input type="radio" name="q16" value="but"> But</label>
+        <label class="mc-option"><input type="radio" name="q16" value="so" data-correct="true"> So</label>
+        <label class="mc-option"><input type="radio" name="q16" value="because"> Because</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="question">
+      <div class="question-text"><span class="q-num">17</span> She loves coffee _______ she doesn't drink it at night.</div>
+      <div class="mc-options">
+        <label class="mc-option"><input type="radio" name="q17" value="so"> So</label>
+        <label class="mc-option"><input type="radio" name="q17" value="and"> And</label>
+        <label class="mc-option"><input type="radio" name="q17" value="but" data-correct="true"> But</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="question">
+      <div class="question-text"><span class="q-num">18</span> I didn't go to the party _______ I was sick.</div>
+      <div class="mc-options">
+        <label class="mc-option"><input type="radio" name="q18" value="because" data-correct="true"> Because</label>
+        <label class="mc-option"><input type="radio" name="q18" value="but"> But</label>
+        <label class="mc-option"><input type="radio" name="q18" value="so"> So</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="question">
+      <div class="question-text"><span class="q-num">19</span> He studied hard _______ passed the exam.</div>
+      <div class="mc-options">
+        <label class="mc-option"><input type="radio" name="q19" value="but"> But</label>
+        <label class="mc-option"><input type="radio" name="q19" value="and" data-correct="true"> And</label>
+        <label class="mc-option"><input type="radio" name="q19" value="because"> Because</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+  </div>
+
+  <!-- SECTION 5: Daily Routine -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">5</div>
+      <div class="section-info">
+        <h2>Daily Routines</h2>
+        <p>Put the routine in the correct order (1–6)</p>
+      </div>
+      <div class="points-badge">6 PTS</div>
+    </div>
+    <p style="font-size:13px; color:#7A6A50; margin-bottom:16px;">Write the number (1–6) to show the correct order of a typical morning routine.</p>
+
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+      <div class="question" style="margin-bottom:0">
+        <div class="question-text"><span class="q-num">20</span> Have breakfast</div>
+        <input class="blank-input" data-answer="3" placeholder="order #" style="min-width:70px">
+        <div class="feedback"></div>
+      </div>
+      <div class="question" style="margin-bottom:0">
+        <div class="question-text"><span class="q-num">21</span> Wake up</div>
+        <input class="blank-input" data-answer="1" placeholder="order #" style="min-width:70px">
+        <div class="feedback"></div>
+      </div>
+      <div class="question" style="margin-bottom:0">
+        <div class="question-text"><span class="q-num">22</span> Go to school/work</div>
+        <input class="blank-input" data-answer="6" placeholder="order #" style="min-width:70px">
+        <div class="feedback"></div>
+      </div>
+      <div class="question" style="margin-bottom:0">
+        <div class="question-text"><span class="q-num">23</span> Take a shower</div>
+        <input class="blank-input" data-answer="2" placeholder="order #" style="min-width:70px">
+        <div class="feedback"></div>
+      </div>
+      <div class="question" style="margin-bottom:0">
+        <div class="question-text"><span class="q-num">24</span> Get dressed</div>
+        <input class="blank-input" data-answer="4" placeholder="order #" style="min-width:70px">
+        <div class="feedback"></div>
+      </div>
+      <div class="question" style="margin-bottom:0">
+        <div class="question-text"><span class="q-num">25</span> Brush teeth</div>
+        <input class="blank-input" data-answer="5" placeholder="order #" style="min-width:70px">
+        <div class="feedback"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 6: Free Writing -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">6</div>
+      <div class="section-info">
+        <h2>Writing</h2>
+        <p>Write 4–5 sentences about your daily routine or last weekend</p>
+      </div>
+      <div class="points-badge">6 PTS</div>
+    </div>
+    <p style="font-size:13px; color:#7A6A50; margin-bottom:12px;">Use simple present OR simple past, time adverbs, and at least one connector (and, but, so, because).</p>
+    <textarea class="answer-textarea" placeholder="Write your answer here..." rows="5" id="freeWriting"></textarea>
+    <div style="margin-top:8px; font-size:12px; color:#7A6A50;">✏️ This section will be reviewed by your teacher.</div>
+  </div>
+
+  <!-- SUBMIT -->
+  <div class="submit-wrap">
+    <button class="btn-check" onclick="checkAll()">Check My Answers ✓</button>
+  </div>
+
+  <!-- SCORE PANEL -->
+  <div id="score-panel">
+    <div class="score-title">YOUR SCORE</div>
+    <div class="score-number" id="scoreNum">—</div>
+    <div class="score-msg" id="scoreMsg"></div>
+    <button class="btn-retry" onclick="resetExam()">↺ Try Again</button>
+  </div>
+
+</div>
+
+<script>
+  // Track answered questions for progress
+  const inputs = document.querySelectorAll('.blank-input, input[type="radio"], .answer-textarea');
+  const TOTAL = 25;
+
+  function updateProgress() {
+    const answered = new Set();
+    document.querySelectorAll('.blank-input').forEach((el, i) => {
+      if (el.value.trim()) answered.add('blank-' + i);
+    });
+    document.querySelectorAll('input[type="radio"]:checked').forEach(el => {
+      answered.add(el.name);
+    });
+    if (document.getElementById('freeWriting').value.trim().length > 10) answered.add('free');
+    const count = answered.size;
+    const pct = Math.round((count / TOTAL) * 100);
+    document.getElementById('progressBar').style.width = pct + '%';
+    document.getElementById('progressLabel').textContent = count + ' / ' + TOTAL + ' answered';
+  }
+
+  inputs.forEach(el => el.addEventListener('input', updateProgress));
+  inputs.forEach(el => el.addEventListener('change', updateProgress));
+
+  function normalize(str) {
+    return str.trim().toLowerCase().replace(/\s+/g, ' ');
+  }
+
+  function checkAll() {
+    let correct = 0;
+    let total = 0;
+
+    // Fill in the blank
+    document.querySelectorAll('.blank-input').forEach(input => {
+      const expected = normalize(input.dataset.answer || '');
+      const given = normalize(input.value);
+      const feedback = input.closest('.question')?.querySelector('.feedback') ||
+                       input.parentElement?.querySelector('.feedback');
+      total++;
+      if (given === expected) {
+        input.classList.add('correct'); input.classList.remove('wrong');
+        correct++;
+        if (feedback) { feedback.className = 'feedback correct show'; feedback.textContent = '✓ Correct!'; }
+      } else {
+        input.classList.add('wrong'); input.classList.remove('correct');
+        if (feedback) { feedback.className = 'feedback wrong show'; feedback.textContent = `✗ Answer: ${input.dataset.answer}`; }
+      }
+    });
+
+    // Multiple choice (sections 3 & 4)
+    const mcGroups = {};
+    document.querySelectorAll('.mc-options input[type="radio"]').forEach(radio => {
+      if (!mcGroups[radio.name]) mcGroups[radio.name] = [];
+      mcGroups[radio.name].push(radio);
+    });
+
+    Object.values(mcGroups).forEach(radios => {
+      total++;
+      const correctVal = radios.find(r => r.dataset.correct === 'true')?.value;
+      const selected = radios.find(r => r.checked);
+      const feedback = radios[0].closest('.question')?.querySelector('.feedback');
+
+      radios.forEach(r => {
+        const label = r.closest('.mc-option');
+        label.classList.remove('correct', 'wrong');
+      });
+
+      if (selected) {
+        const selLabel = selected.closest('.mc-option');
+        if (selected.value === correctVal) {
+          selLabel.classList.add('correct');
+          correct++;
+          if (feedback) { feedback.className = 'feedback correct show'; feedback.textContent = '✓ Correct!'; }
+        } else {
+          selLabel.classList.add('wrong');
+          const correctLabel = radios.find(r => r.value === correctVal)?.closest('.mc-option');
+          if (correctLabel) correctLabel.classList.add('correct');
+          if (feedback) { feedback.className = 'feedback wrong show'; feedback.textContent = `✗ Correct answer: ${correctVal}`; }
+        }
+      } else {
+        const correctLabel = radios.find(r => r.value === correctVal)?.closest('.mc-option');
+        if (correctLabel) correctLabel.classList.add('correct');
+        if (feedback) { feedback.className = 'feedback wrong show'; feedback.textContent = `✗ Correct answer: ${correctVal}`; }
+      }
+    });
+
+    // Writing section = 6 points, counted separately
+    const writing = document.getElementById('freeWriting').value.trim();
+    const writingPoints = writing.length > 50 ? 6 : writing.length > 10 ? 3 : 0;
+    const writingNote = writing.length > 50 ? '(full points pending teacher review)' : writing.length > 10 ? '(partial points — try writing more)' : '(no response detected)';
+
+    // Score: blanks (10 qs = 20pts) + MC (9 qs = 24pts) + writing (6pts) = 50pts
+    const autoScore = Math.round((correct / total) * 44) + writingPoints;
+    const pct = Math.round((autoScore / 50) * 100);
+
+    let msg = '';
+    if (pct >= 90) msg = '🌟 Excellent work! Outstanding performance!';
+    else if (pct >= 75) msg = '👏 Great job! You know your stuff!';
+    else if (pct >= 60) msg = '😊 Good effort! Keep practicing!';
+    else msg = '💪 Keep studying — you\'re making progress!';
+
+    const panel = document.getElementById('score-panel');
+    document.getElementById('scoreNum').textContent = autoScore + ' / 50';
+    document.getElementById('scoreMsg').textContent = msg + ' ' + writingNote;
+    panel.classList.add('show');
+    panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function resetExam() {
+    document.querySelectorAll('.blank-input').forEach(i => {
+      i.value = ''; i.classList.remove('correct', 'wrong');
+    });
+    document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+    document.querySelectorAll('.mc-option').forEach(l => l.classList.remove('correct', 'wrong'));
+    document.querySelectorAll('.feedback').forEach(f => { f.className = 'feedback'; f.textContent = ''; });
+    document.getElementById('freeWriting').value = '';
+    document.getElementById('score-panel').classList.remove('show');
+    updateProgress();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  updateProgress();
+</script>
+</body>
+</html>
